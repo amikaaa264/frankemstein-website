@@ -1,0 +1,427 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #1a1209;
+  --parchment: #f5f0e8;
+  --aged: #e8dfc8;
+  --stain: #c9b99a;
+  --blood: #8b1a1a;
+  --storm: #2c3e50;
+  --gold: #b8860b;
+  --fade: #6b5e4e;
+  --accent: #5c1a1a;
+}
+
+body {
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: 'Libre Baskerville', serif;
+  font-size: 15px;
+  line-height: 1.8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Ruled paper texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 28px,
+    rgba(0, 0, 0, 0.018) 28px,
+    rgba(0, 0, 0, 0.018) 29px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Header ── */
+.site-header {
+  background: var(--storm);
+  color: var(--parchment);
+  padding: 3rem 2rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 4px solid var(--blood);
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(139, 26, 26, 0.3), transparent 70%);
+  pointer-events: none;
+}
+
+/* Lightning animation */
+.lightning {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lightning svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  animation: flash 8s infinite;
+}
+
+.lightning svg:nth-child(2) {
+  animation-delay: 3.5s;
+  animation-duration: 6s;
+}
+
+@keyframes flash {
+  0%, 94%, 96%, 100% { opacity: 0; }
+  95% { opacity: 0.15; }
+}
+
+.site-header h1 {
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--parchment);
+  text-shadow: 0 2px 20px rgba(139, 26, 26, 0.6);
+  position: relative;
+  z-index: 1;
+}
+
+.site-header h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--stain);
+  margin-top: 0.4rem;
+  letter-spacing: 0.12em;
+  position: relative;
+  z-index: 1;
+}
+
+.site-header p {
+  font-size: 0.82rem;
+  color: var(--stain);
+  margin-top: 0.3rem;
+  letter-spacing: 0.08em;
+  position: relative;
+  z-index: 1;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem;
+  margin-top: 1.8rem;
+  position: relative;
+  z-index: 1;
+}
+
+.site-nav a {
+  color: var(--parchment);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid rgba(197, 179, 154, 0.35);
+  transition: all 0.25s;
+  font-family: 'Libre Baskerville', serif;
+}
+
+.site-nav a:hover {
+  background: var(--blood);
+  border-color: var(--blood);
+  color: #fff;
+}
+
+/* ── Main ── */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Panels ── */
+.panel {
+  background: rgba(255, 252, 244, 0.88);
+  border: 1px solid var(--stain);
+  border-left: 4px solid var(--blood);
+  padding: 2rem 2.2rem;
+  margin-bottom: 2rem;
+  position: relative;
+  animation: fadeIn 0.6s ease both;
+}
+
+.panel:nth-child(2) { animation-delay: 0.1s; }
+.panel:nth-child(3) { animation-delay: 0.2s; }
+.panel:nth-child(4) { animation-delay: 0.3s; }
+.panel:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.panel::before {
+  content: '§';
+  position: absolute;
+  top: 1.6rem;
+  right: 1.8rem;
+  font-size: 1.4rem;
+  color: var(--stain);
+  font-family: 'IM Fell English', serif;
+  opacity: 0.5;
+}
+
+.panel h2 {
+  font-family: 'IM Fell English', serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--aged);
+}
+
+.panel p {
+  line-height: 1.8;
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+}
+
+.panel ul,
+.panel ol {
+  padding-left: 1.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.panel li {
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+}
+
+.panel ol li {
+  list-style: decimal;
+}
+
+.callout {
+  background: rgba(92, 26, 26, 0.06);
+  border-left: 3px solid var(--blood);
+  padding: 0.8rem 1rem;
+  font-style: italic;
+  color: var(--fade);
+  margin-top: 1rem;
+}
+
+/* ── Accordion ── */
+.accordion-btn {
+  display: block;
+  width: 100%;
+  background: var(--aged);
+  border: 1px solid var(--stain);
+  color: var(--ink);
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.92rem;
+  cursor: pointer;
+  margin-bottom: 2px;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.accordion-btn::after {
+  content: '▾';
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: transform 0.3s;
+  color: var(--fade);
+}
+
+.accordion-btn[aria-expanded="true"]::after {
+  transform: translateY(-50%) rotate(-180deg);
+}
+
+.accordion-btn:hover {
+  background: var(--stain);
+  color: #fff;
+}
+
+.accordion-btn[aria-expanded="true"] {
+  background: var(--blood);
+  color: #fff;
+  border-color: var(--blood);
+}
+
+.accordion-panel {
+  max-height: 0;
+  overflow: hidden;
+  background: rgba(255, 252, 244, 0.5);
+  border: 1px solid transparent;
+  border-top: none;
+  transition: max-height 0.35s ease, padding 0.3s, border-color 0.3s;
+}
+
+.accordion-panel.open {
+  max-height: 200px;
+  padding: 0.8rem 1rem;
+  border-color: var(--stain);
+  margin-bottom: 4px;
+}
+
+.accordion-panel a {
+  color: var(--blood);
+  text-decoration: underline;
+}
+
+.accordion-panel a:hover {
+  color: var(--accent);
+}
+
+/* ── Resources dropdown ── */
+.dropdown-group {
+  margin-bottom: 1.2rem;
+}
+
+.dropdown-group label {
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fade);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+select {
+  background: var(--aged);
+  border: 1px solid var(--stain);
+  color: var(--ink);
+  padding: 0.5rem 0.8rem;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.92rem;
+  cursor: pointer;
+  min-width: 220px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b5e4e'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  padding-right: 2rem;
+}
+
+.resource-set {
+  display: none;
+}
+
+.resource-set.active {
+  display: block;
+}
+
+/* ── Credits ── */
+#credits ul {
+  list-style: none;
+  padding: 0;
+}
+
+#credits li {
+  padding: 0.2rem 0;
+  color: var(--ink);
+}
+
+#credits li:first-child {
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.presenter-name {
+  display: inline-block;
+  font-family: 'IM Fell English', serif;
+  font-size: 1.1rem;
+  color: var(--storm);
+  padding: 0.15rem 0.6rem;
+  border-bottom: 1px dashed var(--stain);
+  margin: 0.15rem 0;
+}
+
+/* ── Footer ── */
+.site-footer {
+  background: var(--storm);
+  color: var(--stain);
+  text-align: center;
+  padding: 2rem 1.5rem 1.5rem;
+  font-size: 0.82rem;
+  border-top: 4px solid var(--blood);
+  position: relative;
+  z-index: 1;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.15rem;
+  margin-bottom: 1rem;
+}
+
+.footer-nav a {
+  color: var(--stain);
+  text-decoration: none;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid rgba(201, 185, 154, 0.2);
+  transition: all 0.2s;
+}
+
+.footer-nav a:hover {
+  color: var(--parchment);
+  border-color: rgba(201, 185, 154, 0.5);
+}
+
+.ornament {
+  text-align: center;
+  color: var(--stain);
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+  letter-spacing: 0.5rem;
+  opacity: 0.6;
+}
+
+.footer-meta {
+  margin-top: 0.5rem;
+  color: rgba(201, 185, 154, 0.5);
+  font-style: italic;
+}
+
+.social a {
+  color: var(--stain);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.social a:hover {
+  color: var(--blood);
+}
