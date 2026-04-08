@@ -1,2 +1,0 @@
-# frankemstein-website
-presentation overview
